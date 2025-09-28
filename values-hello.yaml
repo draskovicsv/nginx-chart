@@ -1,0 +1,36 @@
+apps:
+  - name: nginx-hello
+    appLabel: nginx
+    replicas: 1
+    image: nginx:latest
+    port: 80
+    useVolume: true
+    volumeName: nginx-config-hello
+    fileName: nginx.conf
+    serviceType: NodePort
+    serviceProtocol: TCP
+    servicePort: 80
+    nodePort: 30880
+
+  - name: hello-server
+    appLabel: hello-server
+    replicas: 1
+    image: nginxdemos/hello:latest
+    port: 80
+    useVolume: false
+    serviceProtocol: TCP
+    servicePort: 80
+
+configMap:
+  name: nginx-config-hello
+  fileName: nginx.conf
+  content: |
+    events {}
+    http {
+      server {
+        listen 80;
+        location / {
+          proxy_pass http://hello-server-service;
+        }
+      }
+    }

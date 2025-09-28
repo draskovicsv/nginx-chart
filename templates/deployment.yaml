@@ -1,0 +1,36 @@
+{{ range .Values.apps }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .name }}-deployment
+  labels:
+    app: {{ .appLabel }}
+spec:
+  replicas: {{ .replicas }}
+  selector:
+    matchLabels:
+      app: {{ .appLabel }}
+  template:
+    metadata:
+      labels:
+        app: {{ .appLabel }}
+    spec:
+      containers:
+        - name: {{ .name }}
+          image: {{ .image }}
+          ports:
+            - containerPort: {{ .port }}
+          {{ if .useVolume }}
+          volumeMounts:
+            - name: {{ .volumeName }}
+              mountPath: /etc/nginx/{{ .fileName }}
+              subPath: {{ .fileName }}
+          {{ end }}
+      {{ if .useVolume }}
+      volumes:
+        - name: {{ .volumeName }}
+          configMap:
+            name: {{ .volumeName }}
+      {{ end }}
+{{ end }}
