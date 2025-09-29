@@ -1,17 +1,4 @@
 apps:
-  - name: nginx
-    appLabel: nginx
-    replicas: 1
-    image: nginx:latest
-    port: 80
-    useVolume: true
-    volumeName: nginx-config
-    fileName: nginx.conf
-    serviceType: NodePort
-    serviceProtocol: TCP
-    servicePort: 80
-    nodePort: 30080
-
   - name: echo-server
     appLabel: echo-server
     replicas: 1
@@ -21,16 +8,13 @@ apps:
     serviceProtocol: TCP
     servicePort: 80
 
-configMap:
-  name: nginx-config
-  fileName: nginx.conf
-  content: |
-    events {}
-    http {
-      server {
-        listen 80;
-        location / {
-          proxy_pass http://echo-server-service;
-        }
-      }
-    }
+ingress:
+  name: ingress
+  rewriteTargetAnnotation: /
+  host: echo.local
+  ingressClassName: nginx
+  paths:
+    - path: /echo-server
+      pathType: Prefix
+      targetServiceName: echo-server-service
+      targetServicePort: 80

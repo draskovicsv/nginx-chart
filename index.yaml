@@ -3,12 +3,12 @@ entries:
   nginx-chart:
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2025-09-28T14:14:01.734383172+02:00"
+    created: "2025-09-29T21:02:49.498254642+02:00"
     description: SIR - NGINX chart - Vukadin Draskovic
-    digest: 6d1a1f36c6250a9beb80046769a6459dd828909cda365984a7fa74b2a642c17f
+    digest: e0fc72d162cc4d9b23d7bbe7dd9e6f8636b51220e65c63dc82401231f2875e5c
     name: nginx-chart
     type: application
     urls:
     - nginx-chart-0.1.0.tgz
     version: 0.1.0
-generated: "2025-09-28T14:14:01.732726909+02:00"
+generated: "2025-09-29T21:02:49.494518764+02:00"
